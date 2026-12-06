@@ -21,3 +21,29 @@ function processInput(input: string | number | boolean) {
 function formatCoordinate(point: readonly [number, number, string]): string {
   return `Location: ${point[2]} (${point[0]}, ${point[1]})`;
 }
+
+// Problem 04
+function concatenateArrays<T>(...arrays: T[][]): T[] {
+  const result: T[] = [];
+  for (const arr of arrays) {
+    result.push(...arr);
+  }
+  return result;
+}
+
+// Problem 05
+interface Course {
+  title: string;
+  students: number;
+  isPublished: boolean;
+}
+
+function getPopularCourses(course: Course[], minStudents: number): Course[] {
+  let newArray: Course[] = [];
+  for (let c of course) {
+    if (c.students >= minStudents && c.isPublished === true) {
+      newArray.push(c);
+    }
+  }
+  return newArray;
+}
