@@ -47,3 +47,48 @@ function getPopularCourses(course: Course[], minStudents: number): Course[] {
   }
   return newArray;
 }
+
+// Problem 06
+function pluckValues<T, K extends keyof T>(items: T[], key: K): T[K][] {
+  return items.map((item) => item[key]);
+}
+
+// Problem 07
+class Employee {
+  protected name: string;
+  private baseSalary: number;
+
+  constructor(name: string, baseSalary: number) {
+    this.name = name;
+    this.baseSalary = baseSalary;
+  }
+
+  getDetails(): string {
+    return `Employee: ${this.name}, Base Salary: ${this.baseSalary}`;
+  }
+}
+
+class Manager extends Employee {
+  private department: string;
+  constructor(name: string, baseSalary: number, department: string) {
+    super(name, baseSalary);
+    this.department = department;
+  }
+
+  getRoleInfo(): string {
+    return `Manager of ${this.department}: ${this.name}`;
+  }
+}
+
+// Problem 08
+async function validateAgeAsync(age: number): Promise<string> {
+  if (age >= 18) {
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        resolve("Access Granted");
+      }, 1000);
+    });
+  } else {
+    throw new Error("Access Denied: Must be 18 or older");
+  }
+}
