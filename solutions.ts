@@ -1,9 +1,9 @@
-// Problem 01
+
 function multiplyValue(value: number, multiplier: number = 2): number {
   return value * multiplier;
 }
 
-// Problem 02
+
 function processInput(input: string | number | boolean) {
   if (typeof input === "string") {
     return input.trim().toLowerCase();
@@ -17,12 +17,12 @@ function processInput(input: string | number | boolean) {
   }
 }
 
-// Problem 03
+
 function formatCoordinate(point: readonly [number, number, string]): string {
   return `Location: ${point[2]} (${point[0]}, ${point[1]})`;
 }
 
-// Problem 04
+
 function concatenateArrays<T>(...arrays: T[][]): T[] {
   const result: T[] = [];
   for (const arr of arrays) {
@@ -31,7 +31,7 @@ function concatenateArrays<T>(...arrays: T[][]): T[] {
   return result;
 }
 
-// Problem 05
+
 interface Course {
   title: string;
   students: number;
@@ -48,12 +48,12 @@ function getPopularCourses(course: Course[], minStudents: number): Course[] {
   return newArray;
 }
 
-// Problem 06
+
 function pluckValues<T, K extends keyof T>(items: T[], key: K): T[K][] {
   return items.map((item) => item[key]);
 }
 
-// Problem 07
+
 class Employee {
   protected name: string;
   private baseSalary: number;
@@ -80,7 +80,7 @@ class Manager extends Employee {
   }
 }
 
-// Problem 08
+
 async function validateAgeAsync(age: number): Promise<string> {
   if (age >= 18) {
     return new Promise((resolve) => {
